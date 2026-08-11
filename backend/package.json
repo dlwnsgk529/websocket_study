@@ -9,11 +9,8 @@
   "keywords": [],
   "author": "lukekeum",
   "license": "ISC",
-  "devDependencies": {
-    "nodemon": "^3.1.14"
-  },
+  "devDependencies": {},
   "dependencies": {
-    "express": "^5.2.1",
     "ws": "^8.21.3"
   }
 }

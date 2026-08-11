@@ -1,13 +1,13 @@
-const express = require('express');
 const http = require('http');
-const WebSocket = require('ws');
+const { WebSocketServer } = require('ws');
 
-const app = express();
-const server = http.createServer({ server });
-const wss = new WebSocket.Server({ server });
+const server = http.createServer();
+const wss = new WebSocketServer({ server });
 
-wss.on('connection', (ws) => {});
+wss.on('connection', (ws) => {
+  console.log('웹소켓 클라이언트가 연결됐어요!');
+});
 
-app.listen(3000, () => {
+server.listen(3000, () => {
   console.log('서버가 얼렸어요!');
 });
