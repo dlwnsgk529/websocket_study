@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="./socket.js"></script>
+
+    <title>채팅방</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      .chat-container {
+        width: 100%;
+        max-width: 600px;
+        height: 700px;
+        margin: 50px auto;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        overflow: hidden;
+
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* 채팅 메시지가 표시되는 영역 */
+      #chats {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* 각각의 메시지 */
+      .chat {
+        display: flex;
+        flex-direction: column;
+        max-width: 70%;
+      }
+
+      .chat .username {
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: #777;
+      }
+
+      .chat .message {
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.4;
+        word-break: break-word;
+      }
+
+      /* 내가 보낸 메시지 */
+      .chat.my-chat {
+        align-self: flex-end;
+        align-items: flex-end;
+      }
+
+      .chat.my-chat .message {
+        background-color: #007bff;
+        color: white;
+        border-bottom-right-radius: 2px;
+      }
+
+      /* 상대방 메시지 */
+      .chat.other-chat {
+        align-self: flex-start;
+        align-items: flex-start;
+      }
+
+      .chat.other-chat .message {
+        background-color: #eeeeee;
+        color: #222;
+        border-bottom-left-radius: 2px;
+      }
+
+      /* 입력 영역 */
+      #chat_input {
+        padding: 12px;
+        border-top: 1px solid #ddd;
+        background-color: #fafafa;
+
+        display: flex;
+        gap: 8px;
+      }
+
+      #chat_input input {
+        height: 40px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 0 10px;
+        outline: none;
+      }
+
+      #chat_input input:focus {
+        border-color: #007bff;
+      }
+
+      #username {
+        width: 100px;
+      }
+
+      #message {
+        flex: 1;
+        min-width: 0;
+      }
+
+      #send {
+        width: 60px;
+        border: none !important;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      #send:hover {
+        background-color: #0069d9;
+      }
+
+      /* 모바일 */
+      @media (max-width: 600px) {
+        .chat-container {
+          height: 100vh;
+          margin: 0;
+          border: none;
+          border-radius: 0;
+        }
+
+        #username {
+          width: 80px;
+        }
+
+        #chat_input {
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chat-container">
+      <!-- 채팅 메시지 -->
+      <div id="chats"></div>
+
+      <!-- 채팅 입력 -->
+      <div id="chat_input">
+        <input id="username" type="text" placeholder="사용자명" />
+        <input
+          id="message"
+          type="text"
+          placeholder="메시지 내용을 입력하세요!"
+        />
+        <input id="send" type="button" value="전송" />
+      </div>
+    </div>
+
+    <script>
+      const chats = document.getElementById('chats');
+      const usernameInput = document.getElementById('username');
+      const messageInput = document.getElementById('message');
+      const sendButton = document.getElementById('send');
+
+      // 메시지 추가 함수
+      function addChat(username, message, isMine = false) {
+        const chat = document.createElement('div');
+        chat.classList.add('chat');
+
+        if (isMine) {
+          chat.classList.add('my-chat');
+        } else {
+          chat.classList.add('other-chat');
+        }
+
+        const usernameElement = document.createElement('div');
+        usernameElement.classList.add('username');
+        usernameElement.textContent = username;
+
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message');
+        messageElement.textContent = message;
+
+        chat.appendChild(usernameElement);
+        chat.appendChild(messageElement);
+
+        chats.appendChild(chat);
+
+        // 새로운 메시지가 추가되면 가장 아래로 스크롤
+        chats.scrollTop = chats.scrollHeight;
+      }
+
+      // 전송 버튼 클릭
+      sendButton.addEventListener('click', sendMessage);
+
+      // 메시지 입력창에서 Enter
+      messageInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          sendMessage();
+        }
+      });
+    </script>
+  </body>
+</html>
