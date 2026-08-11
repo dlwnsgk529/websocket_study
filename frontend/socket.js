@@ -1,3 +1,5 @@
+const ws = new WebSocket('ws://localhost:3000/');
+
 function sendMessage() {
   const username = usernameInput.value.trim();
   const message = messageInput.value.trim();
@@ -8,8 +10,8 @@ function sendMessage() {
 
   addChat(username, message, true);
 
-  // 여기 부분을 수정해봅시다!
-
   messageInput.value = '';
   messageInput.focus();
 }
+
+ws.onmessage = (e) => {};
