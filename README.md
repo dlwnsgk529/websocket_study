@@ -134,7 +134,5 @@ ws.onmessage = (e) => { // 서버가 보낸 메시지 받기
 ---
 
 ### 실습
-
-!image.png
-
+<img width="1277" height="704" alt="image" src="https://github.com/user-attachments/assets/bc702bb9-a7ef-4ffa-9528-119b0f501e77" />
 와우!!
